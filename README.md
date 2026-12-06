@@ -81,8 +81,9 @@ en yüksek olasılıklı sınıf ve güven skoru gösterilir.
 
 ## Ekran Görüntüleri
 
-<img width="1032" height="691" alt="ek7-2" src="https://github.com/user-attachments/assets/16794f75-2447-4b31-9b59-6fa774556ecd" />
-<img width="1031" height="691" alt="ek7" src="https://github.com/user-attachments/assets/333d44ae-d690-4416-bf6d-ee979154eb56" />
+<img width="1032" height="691" alt="ek7-2" src="https://github.com/user-attachments/assets/a5a74163-8b50-4228-b5af-054816ac90fc" />
+<img width="1031" height="691" alt="ek7" src="https://github.com/user-attachments/assets/85a54ce5-e0ee-4c83-94a5-77e83789902f" />
+
 
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
