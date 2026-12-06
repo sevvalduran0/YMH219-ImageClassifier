@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ImageClassifier</RootNamespace>
+    <AssemblyName>ImageClassifier</AssemblyName>
+
+    <!-- Mac/Linux üzerinde de "dotnet build" ile derleme kontrolü yapabilmek için -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <!-- ML.NET görüntü sınıflandırma, TensorFlow yerel kütüphanesini kullanır; bu kütüphane x64 içindir -->
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML" Version="3.0.1" />
+    <PackageReference Include="Microsoft.ML.ImageAnalytics" Version="3.0.1" />
+    <PackageReference Include="Microsoft.ML.Vision" Version="3.0.1" />
+    <PackageReference Include="SciSharp.TensorFlow.Redist" Version="2.16.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Eğitilmiş model (Model klasörü) varsa çıktı klasörüne de kopyalanır -->
+    <None Update="Model\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

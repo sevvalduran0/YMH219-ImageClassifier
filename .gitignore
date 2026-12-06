@@ -1,0 +1,27 @@
+## Visual Studio / .NET derleme çıktıları
+.vs/
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.log
+TestResults/
+packages/
+
+## Diğer editörler
+.vscode/
+.idea/
+
+## macOS
+.DS_Store
+
+## Veri seti (büyük dosyalar depoya eklenmez) ve TensorFlow çalışma dosyaları
+/Dataset/
+/dataset/
+/workspace/
