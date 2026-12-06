@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using ImageClassifier.Models;
 using Microsoft.ML;
-using Microsoft.ML.Transforms;
 using Microsoft.ML.Vision;
 
 namespace ImageClassifier.Services;
@@ -46,19 +45,22 @@ public sealed class ModelTrainer
             IDataView rawData = mlContext.Data.LoadFromEnumerable(dataset.Images);
             IDataView shuffledData = mlContext.Data.ShuffleRows(rawData, seed: RandomSeed);
 
-            // 3) Ön işleme: etiket metnini sayıya çevir (ByValue: sınıflar alfabetik sırayla numaralanır)
-            //    ve görüntü dosyalarını ham bayt olarak oku
+            // 3) Ön işleme: etiket metnini sayıya çevir ve görüntü dosyalarını ham bayt olarak oku.
+            //    ML.NET sınıfları ilk göründükleri sırayla numaralandırır. Numaralamanın alfabetik olması için
+            //    eşleme, etikete göre sıralı veriyle öğrenilir; sonra aynı eşleme karıştırılmış veriye uygulanır.
+            //    Böylece skor dizisindeki sıra, kaydedilen sınıf listesiyle (alfabetik) her zaman aynı olur.
+            IDataView sortedData = mlContext.Data.LoadFromEnumerable(
+                dataset.Images.OrderBy(image => image.Label, StringComparer.Ordinal).ToList());
+
             var preprocessingPipeline = mlContext.Transforms.Conversion
-                .MapValueToKey(
-                    outputColumnName: LabelKeyColumn,
-                    inputColumnName: LabelColumn,
-                    keyOrdering: ValueToKeyMappingEstimator.KeyOrdering.ByValue)
+                .MapValueToKey(outputColumnName: LabelKeyColumn, inputColumnName: LabelColumn)
                 .Append(mlContext.Transforms.LoadRawImageBytes(
                     outputColumnName: ImageColumn,
                     imageFolder: datasetFolder,
                     inputColumnName: ImagePathColumn));
 
-            IDataView preprocessedData = preprocessingPipeline.Fit(shuffledData).Transform(shuffledData);
+            var preprocessor = preprocessingPipeline.Fit(sortedData);
+            IDataView preprocessedData = preprocessor.Transform(shuffledData);
 
             // 4) Eğitim (%70) / doğrulama (%15) / test (%15) olarak böl
             var firstSplit = mlContext.Data.TrainTestSplit(preprocessedData, testFraction: 0.3, seed: RandomSeed);
