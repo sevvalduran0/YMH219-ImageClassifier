@@ -81,7 +81,9 @@ en yüksek olasılıklı sınıf ve güven skoru gösterilir.
 
 ## Ekran Görüntüleri
 
-> **DOLDURULACAK:** Uygulamanın en az iki ekran görüntüsünü buraya ekleyin (ör. eğitim sonrası ekran ve bir tahmin sonucu).
+<img width="1032" height="691" alt="ek7-2" src="https://github.com/user-attachments/assets/16794f75-2447-4b31-9b59-6fa774556ecd" />
+<img width="1031" height="691" alt="ek7" src="https://github.com/user-attachments/assets/333d44ae-d690-4416-bf6d-ee979154eb56" />
+
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
